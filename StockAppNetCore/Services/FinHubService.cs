@@ -1,17 +1,20 @@
-﻿using System.Security.Cryptography.X509Certificates;
+﻿using Microsoft.JSInterop.Implementation;
+using StockAppNetCore.ServiceContracts;
+using System.Security.Cryptography.X509Certificates;
+using System.Text.Json;
 
 namespace StockAppNetCore.Services
 {
-    public class MyService
+    public class FinHubService:IFinHubService
     {
         private readonly IHttpClientFactory _HttpClientFactory;
 
-        public MyService(IHttpClientFactory HttpClientFactory)
+        public FinHubService(IHttpClientFactory HttpClientFactory)
         {
             _HttpClientFactory = HttpClientFactory;
         }
 
-        public async Task Method()
+        public async Task<Dictionary<string,object>> GetStockPrice()
         {
 
             string Api_Key = "d26temhr01qvrais1m50d26temhr01qvrais1m5g";
@@ -26,8 +29,12 @@ namespace StockAppNetCore.Services
                 StreamReader streamReader = new StreamReader(stream);
 
                 string response=  streamReader.ReadToEnd();
+                Dictionary<string,object>? responseDict =JsonSerializer.Deserialize<Dictionary<string,object>>(response);
+                return responseDict;
             }
         }
+
+
 
     }
 }

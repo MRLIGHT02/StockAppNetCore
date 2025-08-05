@@ -6,9 +6,9 @@ namespace StockAppNetCore.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly MyService service;
+        private readonly FinHubService service;
 
-        public HomeController(MyService service)
+        public HomeController(FinHubService service)
         {
             this.service = service;
         }
@@ -16,7 +16,7 @@ namespace StockAppNetCore.Controllers
         public async Task<IActionResult> Index()
         {
 
-        await service.Method();
+        await service.GetStockPrice();
             return View();
         }
     }
