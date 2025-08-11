@@ -2,7 +2,7 @@
 {
     public interface IFinHubService
     {
-        Task<Dictionary<string, object>> GetStockPrice();
+        Task<Dictionary<string, object>> GetStockPrice(string stockSymbol);
         
 
         

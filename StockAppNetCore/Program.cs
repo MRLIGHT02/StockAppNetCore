@@ -1,8 +1,9 @@
+using StockAppNetCore.ServiceContracts;
 using StockAppNetCore.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
-builder.Services.AddScoped<FinHubService>();
+builder.Services.AddScoped<IFinHubService,FinHubService>();
 
 // Adding HttpClient for external API calls
 
